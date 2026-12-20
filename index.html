@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mukesh Mahajan | Angular Developer & .NET Core Web API</title>
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Google Font: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind Custom Configuration -->
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        navy: {
+                            950: '#020617',
+                            900: '#0f172a',
+                            800: '#1e293b',
+                        },
+                        electric: {
+                            400: '#60a5fa',
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                        }
+                    },
+                    animation: {
+                        'blob': 'blob 7s infinite',
+                        'fade-in-up': 'fadeInUp 0.8s ease-out forwards',
+                    },
+                    keyframes: {
+                        blob: {
+                            '0%': { transform: 'translate(0px, 0px) scale(1)' },
+                            '33%': { transform: 'translate(30px, -50px) scale(1.1)' },
+                            '66%': { transform: 'translate(-20px, 20px) scale(0.9)' },
+                            '100%': { transform: 'translate(0px, 0px) scale(1)' },
+                        },
+                        fadeInUp: {
+                            '0%': { opacity: '0', transform: 'translateY(20px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #475569;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #3b82f6;
+        }
+
+        /* Glassmorphism Utilities */
+        .glass {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        .dark .glass {
+            background: rgba(15, 23, 42, 0.65);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        /* Scroll Reveal Animation Class */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.7s cubic-bezier(0.5, 0, 0, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-navy-950 dark:text-slate-100 font-sans antialiased transition-colors duration-300 overflow-x-hidden selection:bg-electric-500 selection:text-white">
+
+    <!-- Background Ambient Glows (Dark Mode Enhanced) -->
+    <div class="fixed inset-0 z-0 pointer-events-none overflow-hidden">
+        <div class="absolute top-0 -left-4 w-72 h-72 md:w-96 md:h-96 bg-blue-400/20 dark:bg-electric-600/15 rounded-full mix-blend-multiply dark:mix-blend-screen filter blur-3xl opacity-70 animate-blob"></div>
+        <div class="absolute top-0 -right-4 w-72 h-72 md:w-96 md:h-96 bg-indigo-400/20 dark:bg-indigo-600/15 rounded-full mix-blend-multiply dark:mix-blend-screen filter blur-3xl opacity-70 animate-blob" style="animation-delay: 2s;"></div>
+        <div class="absolute -bottom-8 left-20 w-72 h-72 md:w-96 md:h-96 bg-sky-400/20 dark:bg-blue-500/10 rounded-full mix-blend-multiply dark:mix-blend-screen filter blur-3xl opacity-70 animate-blob" style="animation-delay: 4s;"></div>
+    </div>
+
+    <!-- Header / Navigation -->
+    <header class="fixed top-0 left-0 right-0 z-50 transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20 glass rounded-b-2xl md:rounded-2xl md:mt-3 px-4 md:px-6 shadow-sm">
+                <!-- Logo / Name -->
+                <a href="#" class="flex items-center gap-2 group">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-electric-500 to-indigo-600 flex items-center justify-center text-white font-bold text-lg shadow-lg shadow-electric-500/30 group-hover:scale-105 transition-transform">
+                        MM
+                    </div>
+                    <span class="font-bold text-lg tracking-tight text-slate-900 dark:text-white">Mukesh <span class="text-electric-600 dark:text-electric-400">Mahajan</span></span>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex items-center gap-1 lg:gap-2">
+                    <a href="#about" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-electric-600 dark:text-slate-300 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/5 transition-colors">About</a>
+                    <a href="#skills" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-electric-600 dark:text-slate-300 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/5 transition-colors">Skills</a>
+                    <a href="#experience" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-electric-600 dark:text-slate-300 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/5 transition-colors">Experience</a>
+                    <a href="#projects" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-electric-600 dark:text-slate-300 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/5 transition-colors">Projects</a>
+                    <a href="#education" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-electric-600 dark:text-slate-300 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/5 transition-colors">Education</a>
+                    <a href="#contact" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-electric-600 dark:text-slate-300 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/5 transition-colors">Contact</a>
+                </nav>
+
+                <!-- Right Actions: Theme Toggle & CTA -->
+                <div class="hidden md:flex items-center gap-3">
+                    <button id="theme-toggle" aria-label="Toggle Dark Mode" class="p-2.5 rounded-xl bg-slate-200/70 dark:bg-slate-800/70 text-slate-700 dark:text-amber-400 hover:bg-slate-300 dark:hover:bg-slate-700 transition-colors focus:outline-none">
+                        <i class="fa-solid fa-sun dark:hidden"></i>
+                        <i class="fa-solid fa-moon hidden dark:block"></i>
+                    </button>
+                    <a href="#contact" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-electric-600 to-indigo-600 hover:from-electric-500 hover:to-indigo-500 text-white text-sm font-semibold shadow-lg shadow-electric-500/25 hover:shadow-electric-500/40 transition-all hover:-translate-y-0.5">
+                        Hire Me
+                    </a>
+                </div>
+
+                <!-- Mobile Controls -->
+                <div class="flex md:hidden items-center gap-2">
+                    <button id="mobile-theme-toggle" aria-label="Toggle Dark Mode" class="p-2.5 rounded-xl bg-slate-200/70 dark:bg-slate-800/70 text-slate-700 dark:text-amber-400">
+                        <i class="fa-solid fa-sun dark:hidden"></i>
+                        <i class="fa-solid fa-moon hidden dark:block"></i>
+                    </button>
+                    <button id="mobile-menu-btn" aria-label="Open Menu" class="p-2.5 rounded-xl bg-slate-200/70 dark:bg-slate-800/70 text-slate-800 dark:text-white">
+                        <i class="fa-solid fa-bars text-lg" id="menu-icon"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Menu -->
+        <div id="mobile-menu" class="hidden md:hidden mx-4 mt-2 glass rounded-2xl shadow-xl overflow-hidden transition-all">
+            <div class="px-4 py-3 space-y-1 flex flex-col">
+                <a href="#about" class="mobile-link px-4 py-3 rounded-xl text-base font-medium hover:bg-electric-500/10 hover:text-electric-600 dark:hover:text-electric-400 transition-colors">About</a>
+                <a href="#skills" class="mobile-link px-4 py-3 rounded-xl text-base font-medium hover:bg-electric-500/10 hover:text-electric-600 dark:hover:text-electric-400 transition-colors">Skills</a>
+                <a href="#experience" class="mobile-link px-4 py-3 rounded-xl text-base font-medium hover:bg-electric-500/10 hover:text-electric-600 dark:hover:text-electric-400 transition-colors">Experience</a>
+                <a href="#projects" class="mobile-link px-4 py-3 rounded-xl text-base font-medium hover:bg-electric-500/10 hover:text-electric-600 dark:hover:text-electric-400 transition-colors">Projects</a>
+                <a href="#education" class="mobile-link px-4 py-3 rounded-xl text-base font-medium hover:bg-electric-500/10 hover:text-electric-600 dark:hover:text-electric-400 transition-colors">Education</a>
+                <a href="#contact" class="mobile-link mt-2 px-4 py-3 rounded-xl text-center bg-gradient-to-r from-electric-600 to-indigo-600 text-white font-semibold">Hire Me</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="relative z-10">
+
+        <!-- Hero Section -->
+        <section class="pt-36 pb-20 md:pt-44 md:pb-28 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+            <div class="max-w-4xl mx-auto text-center">
+                <!-- Badge -->
+                <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-electric-500/10 border border-electric-500/20 text-electric-700 dark:text-electric-300 text-sm font-medium mb-6 animate-fade-in-up">
+                    <span class="relative flex h-2.5 w-2.5">
+                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                        <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
+                    </span>
+                    Available for Opportunities &bull; 3+ Years Experience
+                </div>
+
+                <!-- Title -->
+                <h1 class="text-4xl sm:text-5xl md:text-7xl font-extrabold tracking-tight text-slate-900 dark:text-white mb-4 leading-tight">
+                    Mukesh <span class="text-transparent bg-clip-text bg-gradient-to-r from-electric-600 to-indigo-500 dark:from-electric-400 dark:to-indigo-400">Mahajan</span>
+                </h1>
+
+                <!-- Subtitle -->
+                <h2 class="text-xl sm:text-2xl md:text-3xl font-semibold text-slate-700 dark:text-slate-300 mb-6 flex items-center justify-center flex-wrap gap-x-3 gap-y-1">
+                    <span>Angular Developer</span>
+                    <span class="text-electric-500">|</span>
+                    <span>.NET Core Web API</span>
+                </h2>
+
+                <!-- Short Intro -->
+                <p class="text-base sm:text-lg text-slate-600 dark:text-slate-400 max-w-2xl mx-auto mb-6 leading-relaxed">
+                    Software Developer with 3+ years of professional experience in web application development, specializing in Angular (10+), TypeScript, and JavaScript, alongside hands-on experience in .NET Core Web API and SQL Server (MSSQL).
+                </p>
+
+                <!-- Location -->
+                <div class="flex items-center justify-center gap-2 text-sm font-medium text-slate-500 dark:text-slate-400 mb-10">
+                    <i class="fa-solid fa-location-dot text-electric-500"></i>
+                    <span>Bardoli, Surat, Gujarat, India</span>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-16">
+                    <a href="#experience" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-gradient-to-r from-electric-600 to-indigo-600 hover:from-electric-500 hover:to-indigo-500 text-white font-semibold shadow-xl shadow-electric-500/25 hover:shadow-electric-500/40 transition-all hover:-translate-y-1 flex items-center justify-center gap-2">
+                        <span>View Experience</span>
+                        <i class="fa-solid fa-arrow-down text-sm"></i>
+                    </a>
+                    <a href="#contact" class="w-full sm:w-auto px-8 py-4 rounded-xl glass hover:bg-white dark:hover:bg-slate-800/80 text-slate-800 dark:text-white font-semibold shadow-md transition-all hover:-translate-y-1 flex items-center justify-center gap-2">
+                        <span>Get in Touch</span>
+                        <i class="fa-solid fa-paper-plane text-sm text-electric-500"></i>
+                    </a>
+                </div>
+
+                <!-- Key Stats Strip -->
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 max-w-5xl mx-auto">
+                    <div class="glass p-5 rounded-2xl text-center hover:border-electric-500/40 transition-all hover:-translate-y-1">
+                        <div class="text-2xl sm:text-3xl font-extrabold text-electric-600 dark:text-electric-400 mb-1">3+</div>
+                        <div class="text-xs sm:text-sm font-medium text-slate-600 dark:text-slate-300">Years Experience</div>
+                    </div>
+                    <div class="glass p-5 rounded-2xl text-center hover:border-electric-500/40 transition-all hover:-translate-y-1">
+                        <div class="text-2xl sm:text-3xl font-extrabold text-indigo-600 dark:text-indigo-400 mb-1">60%</div>
+                        <div class="text-xs sm:text-sm font-medium text-slate-600 dark:text-slate-300">Faster Excel Exports</div>
+                    </div>
+                    <div class="glass p-5 rounded-2xl text-center hover:border-electric-500/40 transition-all hover:-translate-y-1">
+                        <div class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white mb-1 mt-1">Angular 10+</div>
+                        <div class="text-xs sm:text-sm font-medium text-slate-600 dark:text-slate-300">&amp; .NET Core</div>
+                    </div>
+                    <div class="glass p-5 rounded-2xl text-center hover:border-electric-500/40 transition-all hover:-translate-y-1">
+                        <div class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white mb-1 mt-1">Enterprise</div>
+                        <div class="text-xs sm:text-sm font-medium text-slate-600 dark:text-slate-300">CRM &amp; ERP</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About / Professional Summary -->
+        <section id="about" class="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto reveal">
+            <div class="glass rounded-3xl p-8 md:p-12 shadow-xl relative overflow-hidden">
+                <div class="absolute top-0 right-0 w-64 h-64 bg-electric-500/5 rounded-full blur-3xl -mr-16 -mt-16 pointer-events-none"></div>
+                <div class="flex flex-col md:flex-row gap-8 md:gap-12 items-center">
+                    <div class="md:w-1/3 flex flex-col items-center md:items-start">
+                        <span class="text-electric-600 dark:text-electric-400 font-semibold text-sm uppercase tracking-wider mb-2">About Me</span>
+                        <h2 class="text-3xl md:text-4xl font-bold text-slate-900 dark:text-white mb-4 text-center md:text-left">Professional Summary</h2>
+                        <div class="w-16 h-1.5 bg-gradient-to-r from-electric-500 to-indigo-500 rounded-full"></div>
+                    </div>
+                    <div class="md:w-2/3">
+                        <p class="text-base sm:text-lg text-slate-700 dark:text-slate-300 leading-relaxed mb-6">
+                            Proven track record in building responsive user-friendly web applications, enterprise CRM and ERP modules, real-time bidding systems, Role-Based Access Control (RBAC), and workflow automation.
+                        </p>
+                        <p class="text-base sm:text-lg text-slate-700 dark:text-slate-300 leading-relaxed">
+                            Experienced in RESTful API integration, bottleneck identification, bug resolution, and performance optimization within cross-functional Agile teams.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Technical Skills Section -->
+        <section id="skills" class="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto reveal">
+            <div class="text-center max-w-2xl mx-auto mb-14">
+                <span class="text-electric-600 dark:text-electric-400 font-semibold text-sm uppercase tracking-wider">Expertise</span>
+                <h2 class="text-3xl md:text-4xl font-bold text-slate-900 dark:text-white mt-2 mb-4">Technical Skills</h2>
+                <p class="text-slate-600 dark:text-slate-400">Technologies, frameworks, and methodologies I use to build scalable software solutions.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Frontend Development -->
+                <div class="glass p-6 rounded-2xl hover:border-electric-500/40 transition-all hover:-translate-y-1 shadow-sm md:col-span-2 lg:col-span-2">
+                    <div class="flex items-center gap-3 mb-5">
+                        <div class="w-11 h-11 rounded-xl bg-electric-500/10 text-electric-600 dark:text-electric-400 flex items-center justify-center text-xl">
+                            <i class="fa-solid fa-code"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 dark:text-white">Frontend Development</h3>
+                    </div>
+                    <div class="flex flex-wrap gap-2.5">
+                        <span class="px-3.5 py-1.5 rounded-lg text-sm font-medium bg-slate-200/70 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-300/50 dark:border-slate-700">Angular 10+</span>
+                        <span class="px-3.5 py-1.5 rounded-lg text-sm font-medium bg-slate-200/70 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-300/50 dark:border-slate-700">TypeScript</span>
+                        <span class="px-3.5 py-1.5 rounded-lg text-sm font-medium bg-slate-200/70 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-300/50 dark:border-slate-700">JavaScript (ES6+)</span>
+                        <span class="px-3.5 py-1.5 rounded-lg text-sm font-medium bg-slate-200/70 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-300/50 dark:border-slate-700">HTML5</span>
+                        <span class="px-3.5 py-1.5 rounded-lg text-sm font-medium bg-slate-200/70 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-300/50 dark:border-slate-700">CSS3</span>
+                        <span class="px-3.5 py-1.5 rounded-lg text-sm font-medium bg-slate-200/70 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-300/50 dark:border-slate-700">RxJS</span>
+                        <span class="px-3.5 py-1.5 rounded-lg text-sm font-medium bg-slate-200/70 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-300/50 dark:border-slate-700">Reactive Forms</span>
+                        <span class="px-3.5 py-1.5 rounded-lg text-sm font-medium bg-slate-200/70 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-300/50 dark:border-slate-700">Angular Material</span>
+                        <span class="px-3.5 py-1.5 rounded-lg text-sm font-medium bg-slate-200/70 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-300/50 dark:border-slate-700">Kendo UI</span>
+                        <span class="px-3.5 py-1.5 rounded-lg text-sm font-medium bg-slate-200/70 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-300/50 dark:border-slate-700">Bootstrap</span>
+                    </div>
+                </div>
+
+                <!-- Backend & APIs -->
+                <div class="glass p-6 rounded-2xl hover:border-indigo-500/40 transition-all hover:-translate-y-1 shadow-sm">
+                    <div class="flex items-center gap-3 mb-5">
+                        <div class="w-11 h-11 rounded-xl bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 flex items-center justify-center text-xl">
+                            <i class="fa-solid fa-server"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 dark:text-white">Backend &amp; APIs</h3>
+                    </div>
+                    <div class="flex flex-wrap gap-2.5">
+                        <span class="px-3.5 py-1.5 rounded-lg text-sm font-medium bg-slate-200/70 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-300/50 dark:border-slate-700">.NET Core Web API</span>
+                        <span class="px-3.5 py-1.5 rounded-lg text-sm font-medium bg-slate-200/70 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-300/50 dark:border-slate-700">RESTful API Integration &amp; Development</span>
+                        <span class="px-3.5 py-1.5 rounded-lg text-sm font-medium bg-slate-200/70 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-300/50 dark:border-slate-700">Node.js</span>
+                        <span class="px-3.5 py-1.5 rounded-lg text-sm font-medium bg-slate-200/70 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-300/50 dark:border-slate-700">Express.js</span>
+                    </div>
+                </div>
+
+                <!-- Databases -->
+                <div class="glass p-6 rounded-2xl hover:border-emerald-500/40 transition-all hover:-translate-y-1 shadow-sm">
+                    <div class="flex items-center gap-3 mb-5">
+                        <div class="w-11 h-11 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center text-xl">
+                            <i class="fa-solid fa-database"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 dark:text-white">Databases</h3>
+                    </div>
+                    <div class="flex flex-wrap gap-2.5">
+                        <span class="px-3.5 py-1.5 rounded-lg text-sm font-medium bg-slate-200/70 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-300/50 dark:border-slate-700">SQL Server (MSSQL)</span>
+                        <span class="px-3.5 py-1.5 rounded-lg text-sm font-medium bg-slate-200/70 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-300/50 dark:border-slate-700">MongoDB</span>
+                    </div>
+                </div>
+
+                <!-- Security & Workflows -->
+                <div class="glass p-6 rounded-2xl hover:border-amber-500/40 transition-all hover:-translate-y-1 shadow-sm">
+                    <div class="flex items-center gap-3 mb-5">
+                        <div class="w-11 h-11 rounded-xl bg-amber-500/10 text-amber-600 dark:text-amber-400 flex items-center justify-center text-xl">
+                            <i class="fa-solid fa-shield-halved"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 dark:text-white">Security &amp; Workflows</h3>
+                    </div>
+                    <div class="flex flex-wrap gap-2.5">
+                        <span class="px-3.5 py-1.5 rounded-lg text-sm font-medium bg-slate-200/70 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-300/50 dark:border-slate-700">Role-Based Access Control (RBAC)</span>
+                        <span class="px-3.5 py-1.5 rounded-lg text-sm font-medium bg-slate-200/70 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-300/50 dark:border-slate-700">Workflow Automation</span>
+                        <span class="px-3.5 py-1.5 rounded-lg text-sm font-medium bg-slate-200/70 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-300/50 dark:border-slate-700">Data Validation</span>
+                    </div>
+                </div>
+
+                <!-- Tools & Methodologies -->
+                <div class="glass p-6 rounded-2xl hover:border-sky-500/40 transition-all hover:-translate-y-1 shadow-sm">
+                    <div class="flex items-center gap-3 mb-5">
+                        <div class="w-11 h-11 rounded-xl bg-sky-500/10 text-sky-600 dark:text-sky-400 flex items-center justify-center text-xl">
+                            <i class="fa-solid fa-screwdriver-wrench"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 dark:text-white">Tools &amp; Methodologies</h3>
+                    </div>
+                    <div class="flex flex-wrap gap-2.5">
+                        <span class="px-3.5 py-1.5 rounded-lg text-sm font-medium bg-slate-200/70 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-300/50 dark:border-slate-700">Git</span>
+                        <span class="px-3.5 py-1.5 rounded-lg text-sm font-medium bg-slate-200/70 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-300/50 dark:border-slate-700">GitHub</span>
+                        <span class="px-3.5 py-1.5 rounded-lg text-sm font-medium bg-slate-200/70 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-300/50 dark:border-slate-700">Debugging</span>
+                        <span class="px-3.5 py-1.5 rounded-lg text-sm font-medium bg-slate-200/70 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-300/50 dark:border-slate-700">Performance Optimization</span>
+                        <span class="px-3.5 py-1.5 rounded-lg text-sm font-medium bg-slate-200/70 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-300/50 dark:border-slate-700">Agile / Scrum</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Professional Experience (Vertical Timeline) -->
+        <section id="experience" class="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto reveal">
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <span class="text-electric-600 dark:text-electric-400 font-semibold text-sm uppercase tracking-wider">Career Path</span>
+                <h2 class="text-3xl md:text-4xl font-bold text-slate-900 dark:text-white mt-2 mb-4">Professional Experience</h2>
+                <p class="text-slate-600 dark:text-slate-400">My journey building enterprise applications and high-impact web platforms.</p>
+            </div>
+
+            <div class="relative max-w-4xl mx-auto">
+                <!-- Vertical Line -->
+                <div class="absolute left-4 md:left-8 top-0 bottom-0 w-0.5 bg-gradient-to-b from-electric-500 via-indigo-500 to-slate-300 dark:to-slate-700"></div>
+
+                <!-- Experience 1: Glowstar Pvt. Ltd. -->
+                <div class="relative pl-12 md:pl-20 pb-12">
+                    <!-- Timeline Dot -->
+                    <div class="absolute left-[9px] md:left-[25px] top-1.5 w-4 h-4 rounded-full bg-electric-500 ring-4 ring-electric-500/20 shadow-lg"></div>
+                    
+                    <div class="glass p-6 md:p-8 rounded-2xl shadow-md hover:border-electric-500/40 transition-all">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+                            <div>
+                                <h3 class="text-xl md:text-2xl font-bold text-slate-900 dark:text-white">Glowstar Pvt. Ltd.</h3>
+                                <p class="text-electric-600 dark:text-electric-400 font-semibold">Angular / Full Stack Developer</p>
+                            </div>
+                            <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-electric-500/10 text-electric-700 dark:text-electric-300 border border-electric-500/20 w-fit">
+                                <i class="fa-regular fa-calendar mr-1.5"></i> April 2023 – July 2025
+                            </span>
+                        </div>
+                        <ul class="space-y-3 text-slate-700 dark:text-slate-300 text-sm md:text-base">
+                            <li class="flex items-start gap-3">
+                                <i class="fa-solid fa-chevron-right text-electric-500 mt-1.5 text-xs"></i>
+                                <span>Developed user-friendly, reusable, and scalable Angular 10+ components and complex Reactive Forms for enterprise CRM modules, collaborating closely with cross-functional teams to design and ship new features.</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i class="fa-solid fa-chevron-right text-electric-500 mt-1.5 text-xs"></i>
+                                <span>Engineered key frontend modules and REST API integrations for the PriceFlex Offers and Bidding System, supporting real-time bid inventory handling, dynamic pricing interfaces, and customer invitation workflows.</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i class="fa-solid fa-chevron-right text-electric-500 mt-1.5 text-xs"></i>
+                                <span>Contributed to building the MKB Trust web application from scratch, implementing modular frontend architecture, responsive layouts, and core application functionality.</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i class="fa-solid fa-chevron-right text-electric-500 mt-1.5 text-xs"></i>
+                                <span>Implemented Role-Based Access Control (RBAC) and workflow automation to streamline user authentication, permissions, and operational processes.</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i class="fa-solid fa-chevron-right text-electric-500 mt-1.5 text-xs"></i>
+                                <span>Identified performance bottlenecks and optimized Excel data export functionality, improving responsiveness by approximately <strong class="text-slate-900 dark:text-white font-semibold">60%</strong> and eliminating timeout issues when handling large datasets.</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Experience 2: Prosol Techline -->
+                <div class="relative pl-12 md:pl-20">
+                    <!-- Timeline Dot -->
+                    <div class="absolute left-[9px] md:left-[25px] top-1.5 w-4 h-4 rounded-full bg-indigo-500 ring-4 ring-indigo-500/20 shadow-lg"></div>
+                    
+                    <div class="glass p-6 md:p-8 rounded-2xl shadow-md hover:border-indigo-500/40 transition-all">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+                            <div>
+                                <h3 class="text-xl md:text-2xl font-bold text-slate-900 dark:text-white">Prosol Techline</h3>
+                                <p class="text-indigo-600 dark:text-indigo-400 font-semibold">Software Developer</p>
+                            </div>
+                            <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-indigo-500/10 text-indigo-700 dark:text-indigo-300 border border-indigo-500/20 w-fit">
+                                <i class="fa-regular fa-calendar mr-1.5"></i> December 2021 – February 2023
+                            </span>
+                        </div>
+                        <ul class="space-y-3 text-slate-700 dark:text-slate-300 text-sm md:text-base">
+                            <li class="flex items-start gap-3">
+                                <i class="fa-solid fa-chevron-right text-indigo-500 mt-1.5 text-xs"></i>
+                                <span>Developed responsive Angular frontend modules and multi-tier operational dashboards integrated with a .NET Core Web API backend for an enterprise ERP application.</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i class="fa-solid fa-chevron-right text-indigo-500 mt-1.5 text-xs"></i>
+                                <span>Built and maintained Billing and Inventory Management features, managing relational data handling, server communication, and client/server validation.</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i class="fa-solid fa-chevron-right text-indigo-500 mt-1.5 text-xs"></i>
+                                <span>Ensured application code quality, resolved bugs across frontend and API layers, and contributed to the Care24 hybrid mobile application using Ionic and Angular.</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Independent Learning & Featured Projects -->
+        <section id="projects" class="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto reveal">
+            <div class="text-center max-w-2xl mx-auto mb-14">
+                <span class="text-electric-600 dark:text-electric-400 font-semibold text-sm uppercase tracking-wider">Portfolio</span>
+                <h2 class="text-3xl md:text-4xl font-bold text-slate-900 dark:text-white mt-2 mb-4">Featured Projects &amp; Learning</h2>
+                <p class="text-slate-600 dark:text-slate-400">Key enterprise applications I've engineered along with my ongoing independent development.</p>
+            </div>
+
+            <!-- Independent Learning Highlight Card -->
+            <div class="glass p-6 md:p-8 rounded-2xl mb-10 border-l-4 border-l-electric-500 shadow-md">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-2 mb-3">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-electric-500/10 text-electric-600 dark:text-electric-400 flex items-center justify-center">
+                            <i class="fa-solid fa-laptop-code"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 dark:text-white">Angular &amp; .NET Core Application Development</h3>
+                    </div>
+                    <span class="text-xs font-semibold px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/20 w-fit">
+                        August 2025 – Present
+                    </span>
+                </div>
+                <p class="text-slate-700 dark:text-slate-300 text-sm md:text-base leading-relaxed">
+                    Building and refining end-to-end web applications using Angular on the frontend and .NET Core Web API on the backend, paired with SQL Server (MSSQL). Practicing structured RESTful API integration, token-based authentication workflows (OAuth / OIDC concepts), automated code organization, and performance bottleneck debugging.
+                </p>
+            </div>
+
+            <!-- Featured Enterprise Projects Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Project 1 -->
+                <div class="glass p-6 md:p-8 rounded-2xl group hover:border-electric-500/50 transition-all hover:-translate-y-1.5 flex flex-col justify-between shadow-sm">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-blue-500/20 to-indigo-500/20 text-electric-600 dark:text-electric-400 flex items-center justify-center text-xl">
+                                <i class="fa-solid fa-gavel"></i>
+                            </div>
+                            <span class="text-xs font-medium px-2.5 py-1 rounded-md bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-300">Enterprise</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-2 group-hover:text-electric-600 dark:group-hover:text-electric-400 transition-colors">PriceFlex Offers &amp; Bidding System</h3>
+                        <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed mb-5">
+                            Real-time bid inventory handling, dynamic pricing interfaces, and customer invitation workflows engineered with responsive Angular modules and REST API integrations.
+                        </p>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="text-xs font-medium px-2.5 py-1 rounded-lg bg-electric-500/10 text-electric-700 dark:text-electric-300">Angular 10+</span>
+                        <span class="text-xs font-medium px-2.5 py-1 rounded-lg bg-electric-500/10 text-electric-700 dark:text-electric-300">REST API</span>
+                        <span class="text-xs font-medium px-2.5 py-1 rounded-lg bg-electric-500/10 text-electric-700 dark:text-electric-300">Real-Time</span>
+                    </div>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="glass p-6 md:p-8 rounded-2xl group hover:border-electric-500/50 transition-all hover:-translate-y-1.5 flex flex-col justify-between shadow-sm">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-indigo-500/20 to-purple-500/20 text-indigo-600 dark:text-indigo-400 flex items-center justify-center text-xl">
+                                <i class="fa-solid fa-building-columns"></i>
+                            </div>
+                            <span class="text-xs font-medium px-2.5 py-1 rounded-md bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-300">Web App</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-2 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">MKB Trust Web Application</h3>
+                        <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed mb-5">
+                            Built from scratch featuring a modular frontend architecture, clean responsive layouts, and core application functionality tailored for seamless user interaction.
+                        </p>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="text-xs font-medium px-2.5 py-1 rounded-lg bg-indigo-500/10 text-indigo-700 dark:text-indigo-300">Modular Architecture</span>
+                        <span class="text-xs font-medium px-2.5 py-1 rounded-lg bg-indigo-500/10 text-indigo-700 dark:text-indigo-300">Responsive UI</span>
+                    </div>
+                </div>
+
+                <!-- Project 3 -->
+                <div class="glass p-6 md:p-8 rounded-2xl group hover:border-electric-500/50 transition-all hover:-translate-y-1.5 flex flex-col justify-between shadow-sm">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-emerald-500/20 to-teal-500/20 text-emerald-600 dark:text-emerald-400 flex items-center justify-center text-xl">
+                                <i class="fa-solid fa-chart-line"></i>
+                            </div>
+                            <span class="text-xs font-medium px-2.5 py-1 rounded-md bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-300">ERP System</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-2 group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors">Enterprise ERP &amp; Billing System</h3>
+                        <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed mb-5">
+                            Multi-tier operational dashboards, billing &amp; inventory management features with relational data handling, integrated with a .NET Core Web API backend.
+                        </p>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="text-xs font-medium px-2.5 py-1 rounded-lg bg-emerald-500/10 text-emerald-700 dark:text-emerald-300">Angular</span>
+                        <span class="text-xs font-medium px-2.5 py-1 rounded-lg bg-emerald-500/10 text-emerald-700 dark:text-emerald-300">.NET Core Web API</span>
+                        <span class="text-xs font-medium px-2.5 py-1 rounded-lg bg-emerald-500/10 text-emerald-700 dark:text-emerald-300">MSSQL</span>
+                    </div>
+                </div>
+
+                <!-- Project 4 -->
+                <div class="glass p-6 md:p-8 rounded-2xl group hover:border-electric-500/50 transition-all hover:-translate-y-1.5 flex flex-col justify-between shadow-sm">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-sky-500/20 to-blue-500/20 text-sky-600 dark:text-sky-400 flex items-center justify-center text-xl">
+                                <i class="fa-solid fa-mobile-screen-button"></i>
+                            </div>
+                            <span class="text-xs font-medium px-2.5 py-1 rounded-md bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-300">Mobile App</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-2 group-hover:text-sky-600 dark:group-hover:text-sky-400 transition-colors">Care24 Hybrid Mobile App</h3>
+                        <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed mb-5">
+                            Contributed to the development, bug resolution, and API integration of the Care24 hybrid mobile application built for cross-platform usability.
+                        </p>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="text-xs font-medium px-2.5 py-1 rounded-lg bg-sky-500/10 text-sky-700 dark:text-sky-300">Ionic</span>
+                        <span class="text-xs font-medium px-2.5 py-1 rounded-lg bg-sky-500/10 text-sky-700 dark:text-sky-300">Angular</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Education Section -->
+        <section id="education" class="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto reveal">
+            <div class="text-center max-w-2xl mx-auto mb-14">
+                <span class="text-electric-600 dark:text-electric-400 font-semibold text-sm uppercase tracking-wider">Academics</span>
+                <h2 class="text-3xl md:text-4xl font-bold text-slate-900 dark:text-white mt-2 mb-4">Education</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
+                <!-- MCA -->
+                <div class="glass p-6 md:p-8 rounded-2xl hover:border-electric-500/40 transition-all shadow-sm flex items-start gap-4">
+                    <div class="w-12 h-12 rounded-xl bg-electric-500/10 text-electric-600 dark:text-electric-400 flex items-center justify-center text-xl shrink-0">
+                        <i class="fa-solid fa-graduation-cap"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-lg md:text-xl font-bold text-slate-900 dark:text-white">Master of Computer Applications (MCA)</h3>
+                        <p class="text-electric-600 dark:text-electric-400 font-medium text-sm mt-1">Gujarat Technological University (GTU)</p>
+                        <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs md:text-sm text-slate-500 dark:text-slate-400 mt-3">
+                            <span><i class="fa-regular fa-calendar mr-1"></i> 2019–2021</span>
+                            <span class="font-semibold text-slate-700 dark:text-slate-200"><i class="fa-solid fa-award mr-1 text-amber-500"></i> CGPA: 7.29</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- BCA -->
+                <div class="glass p-6 md:p-8 rounded-2xl hover:border-indigo-500/40 transition-all shadow-sm flex items-start gap-4">
+                    <div class="w-12 h-12 rounded-xl bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 flex items-center justify-center text-xl shrink-0">
+                        <i class="fa-solid fa-user-graduate"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-lg md:text-xl font-bold text-slate-900 dark:text-white">Bachelor of Computer Applications (BCA)</h3>
+                        <p class="text-indigo-600 dark:text-indigo-400 font-medium text-sm mt-1">Veer Narmad South Gujarat University (VNSGU)</p>
+                        <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs md:text-sm text-slate-500 dark:text-slate-400 mt-3">
+                            <span><i class="fa-regular fa-calendar mr-1"></i> 2016–2019</span>
+                            <span class="font-semibold text-slate-700 dark:text-slate-200"><i class="fa-solid fa-award mr-1 text-amber-500"></i> Percentage: 59.96%</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto reveal">
+            <div class="text-center max-w-2xl mx-auto mb-14">
+                <span class="text-electric-600 dark:text-electric-400 font-semibold text-sm uppercase tracking-wider">Get in Touch</span>
+                <h2 class="text-3xl md:text-4xl font-bold text-slate-900 dark:text-white mt-2 mb-4">Contact Me</h2>
+                <p class="text-slate-600 dark:text-slate-400">Open to full-time roles, freelance projects, and technical collaborations.</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-5 gap-8 max-w-5xl mx-auto">
+                <!-- Contact Info Cards -->
+                <div class="lg:col-span-2 space-y-4">
+                    <!-- Location Card -->
+                    <div class="glass p-5 rounded-2xl flex items-center gap-4">
+                        <div class="w-12 h-12 rounded-xl bg-electric-500/10 text-electric-600 dark:text-electric-400 flex items-center justify-center text-lg shrink-0">
+                            <i class="fa-solid fa-location-dot"></i>
+                        </div>
+                        <div>
+                            <p class="text-xs text-slate-500 dark:text-slate-400 font-medium uppercase">Location</p>
+                            <p class="text-sm md:text-base font-semibold text-slate-900 dark:text-white">Bardoli, Surat, Gujarat, India</p>
+                        </div>
+                    </div>
+
+                    <!-- Phone Card -->
+                    <div class="glass p-5 rounded-2xl flex items-center justify-between gap-3">
+                        <div class="flex items-center gap-4 min-w-0">
+                            <div class="w-12 h-12 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center text-lg shrink-0">
+                                <i class="fa-solid fa-phone"></i>
+                            </div>
+                            <div class="min-w-0">
+                                <p class="text-xs text-slate-500 dark:text-slate-400 font-medium uppercase">Mobile</p>
+                                <a href="tel:+916355440598" class="text-sm md:text-base font-semibold text-slate-900 dark:text-white hover:text-electric-600 dark:hover:text-electric-400 transition-colors truncate block">+91 6355440598</a>
+                            </div>
+                        </div>
+                        <button onclick="copyToClipboard('+916355440598', 'Phone number')" title="Copy Phone Number" class="p-2.5 rounded-lg bg-slate-200/70 dark:bg-slate-800 hover:bg-electric-500 hover:text-white text-slate-600 dark:text-slate-300 transition-colors shrink-0">
+                            <i class="fa-regular fa-copy"></i>
+                        </button>
+                    </div>
+
+                    <!-- Email Card -->
+                    <div class="glass p-5 rounded-2xl flex items-center justify-between gap-3">
+                        <div class="flex items-center gap-4 min-w-0">
+                            <div class="w-12 h-12 rounded-xl bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 flex items-center justify-center text-lg shrink-0">
+                                <i class="fa-solid fa-envelope"></i>
+                            </div>
+                            <div class="min-w-0">
+                                <p class="text-xs text-slate-500 dark:text-slate-400 font-medium uppercase">Email</p>
+                                <a href="mailto:mahajanmukesh6775@gmail.com" class="text-sm md:text-base font-semibold text-slate-900 dark:text-white hover:text-electric-600 dark:hover:text-electric-400 transition-colors truncate block">mahajanmukesh6775@gmail.com</a>
+                            </div>
+                        </div>
+                        <button onclick="copyToClipboard('mahajanmukesh6775@gmail.com', 'Email address')" title="Copy Email Address" class="p-2.5 rounded-lg bg-slate-200/70 dark:bg-slate-800 hover:bg-electric-500 hover:text-white text-slate-600 dark:text-slate-300 transition-colors shrink-0">
+                            <i class="fa-regular fa-copy"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Contact Form (UI only with success toast feedback) -->
+                <div class="lg:col-span-3 glass p-6 md:p-8 rounded-2xl shadow-lg">
+                    <form id="contact-form" class="space-y-4">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="name" class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5">Your Name</label>
+                                <input type="text" id="name" required placeholder="John Doe" class="w-full px-4 py-3 rounded-xl bg-white/70 dark:bg-navy-900/70 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-electric-500 transition-all">
+                            </div>
+                            <div>
+                                <label for="email" class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5">Your Email</label>
+                                <input type="email" id="email" required placeholder="john@example.com" class="w-full px-4 py-3 rounded-xl bg-white/70 dark:bg-navy-900/70 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-electric-500 transition-all">
+                            </div>
+                        </div>
+                        <div>
+                            <label for="subject" class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5">Subject</label>
+                            <input type="text" id="subject" required placeholder="Job Opportunity / Project Inquiry" class="w-full px-4 py-3 rounded-xl bg-white/70 dark:bg-navy-900/70 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-electric-500 transition-all">
+                        </div>
+                        <div>
+                            <label for="message" class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5">Message</label>
+                            <textarea id="message" rows="4" required placeholder="Hi Mukesh, I'd like to discuss..." class="w-full px-4 py-3 rounded-xl bg-white/70 dark:bg-navy-900/70 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-electric-500 transition-all resize-none"></textarea>
+                        </div>
+                        <button type="submit" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-electric-600 to-indigo-600 hover:from-electric-500 hover:to-indigo-500 text-white font-semibold shadow-lg shadow-electric-500/25 hover:shadow-electric-500/40 transition-all hover:-translate-y-0.5 flex items-center justify-center gap-2">
+                            <span>Send Message</span>
+                            <i class="fa-solid fa-paper-plane text-sm"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="relative z-10 border-t border-slate-200 dark:border-slate-800/80 py-8 mt-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <p class="text-sm text-slate-600 dark:text-slate-400 text-center sm:text-left">
+                &copy; 2026 Mukesh Mahajan. All rights reserved.
+            </p>
+            <div class="flex items-center gap-4">
+                <a href="mailto:mahajanmukesh6775@gmail.com" aria-label="Email" class="text-slate-500 hover:text-electric-600 dark:text-slate-400 dark:hover:text-electric-400 transition-colors">
+                    <i class="fa-solid fa-envelope text-lg"></i>
+                </a>
+                <a href="tel:+916355440598" aria-label="Phone" class="text-slate-500 hover:text-electric-600 dark:text-slate-400 dark:hover:text-electric-400 transition-colors">
+                    <i class="fa-solid fa-phone text-lg"></i>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Toast Notification Container -->
+    <div id="toast" class="fixed bottom-6 right-6 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="glass bg-slate-900/90 dark:bg-slate-800/95 text-white px-5 py-3.5 rounded-xl shadow-2xl border border-emerald-500/30 flex items-center gap-3">
+            <div class="w-6 h-6 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-xs">
+                <i class="fa-solid fa-check"></i>
+            </div>
+            <span id="toast-message" class="text-sm font-medium">Copied to clipboard!</span>
+        </div>
+    </div>
+
+    <!-- JavaScript Logic -->
+    <script>
+        // Dark / Light Mode Toggle
+        const themeToggleBtn = document.getElementById('theme-toggle');
+        const mobileThemeToggleBtn = document.getElementById('mobile-theme-toggle');
+        const htmlElement = document.documentElement;
+
+        function toggleTheme() {
+            htmlElement.classList.toggle('dark');
+            const isDark = htmlElement.classList.contains('dark');
+            localStorage.setItem('theme', isDark ? 'dark' : 'light');
+        }
+
+        // Initialize theme from localStorage or default to dark
+        if (localStorage.getItem('theme') === 'light') {
+            htmlElement.classList.remove('dark');
+        } else {
+            htmlElement.classList.add('dark');
+        }
+
+        themeToggleBtn.addEventListener('click', toggleTheme);
+        mobileThemeToggleBtn.addEventListener('click', toggleTheme);
+
+        // Mobile Hamburger Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const menuIcon = document.getElementById('menu-icon');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+            if (mobileMenu.classList.contains('hidden')) {
+                menuIcon.classList.remove('fa-xmark');
+                menuIcon.classList.add('fa-bars');
+            } else {
+                menuIcon.classList.remove('fa-bars');
+                menuIcon.classList.add('fa-xmark');
+            }
+        });
+
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                menuIcon.classList.remove('fa-xmark');
+                menuIcon.classList.add('fa-bars');
+            });
+        });
+
+        // Toast Notification Helper
+        let toastTimeout;
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            const toastMessage = document.getElementById('toast-message');
+            toastMessage.textContent = message;
+            
+            toast.classList.remove('translate-y-24', 'opacity-0');
+            toast.classList.add('translate-y-0', 'opacity-100');
+
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('translate-y-24', 'opacity-0');
+                toast.classList.remove('translate-y-0', 'opacity-100');
+            }, 3000);
+        }
+
+        // Copy to Clipboard (using document.execCommand for iframe compatibility)
+        function copyToClipboard(text, label) {
+            try {
+                const tempInput = document.createElement('textarea');
+                tempInput.value = text;
+                document.body.appendChild(tempInput);
+                tempInput.select();
+                document.execCommand('copy');
+                document.body.removeChild(tempInput);
+                showToast(`${label} copied to clipboard!`);
+            } catch (err) {
+                showToast(`Failed to copy ${label}`);
+            }
+        }
+
+        // Contact Form Submission Feedback
+        const contactForm = document.getElementById('contact-form');
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            showToast('Message sent successfully! Thank you for reaching out.');
+            contactForm.reset();
+        });
+
+        // Scroll Reveal Animation Observer
+        const revealElements = document.querySelectorAll('.reveal');
+        const revealObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, {
+            threshold: 0.12,
+            rootMargin: '0px 0px -50px 0px'
+        });
+
+        revealElements.forEach(el => revealObserver.observe(el));
+    </script>
+</body>
+</html>
